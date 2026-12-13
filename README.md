@@ -45,6 +45,7 @@ source ../../scripts/create_proj.tcl
 | [**project_4**](#project_4) | - | `qw` | 2026-11-01 |
 | [**ringcounter**](#ringcounter) | - | `flip`, `ring_counter_top` | 2026-11-05 |
 | [**SDRAM_256Mb**](#sdram_256mb) | Samsung K4S561632E (256Mb SDR SDRAM, x16) 데이터시트 정리 및 SDR SDRAM 컨트롤러 설계 노트 | - | 2026-11-23 |
+| [**SDRAM_Controller**](#sdram_controller) | - | `sdram_ctrl` | 2026-12-13 |
 | [**thermostat**](#thermostat) | - | `thermostat` | 2026-11-01 |
 
 ## 프로젝트별 상세 노트 및 모듈 명세
@@ -1224,6 +1225,41 @@ $$\Delta V = \frac{V_{DD}}{2} \times \frac{C_s}{C_s + C_b}$$
 
 ## 6. 테스트 / 트러블슈팅 메모
 -
+
+### SDRAM_Controller
+
+- **폴더**: [`projects/SDRAM_Controller`](projects/SDRAM_Controller) · [note.md](projects/SDRAM_Controller/note.md)
+- **요약**: -
+- **최근 업데이트**: 2026-12-13
+
+#### 작업 노트
+
+_`note.md`가 아직 작성되지 않았습니다._
+
+<details><summary>RTL 모듈 및 포트 요약</summary>
+
+| 소스 파일 | 모듈명 | 방향 | 비트폭 | 포트명 |
+| :--- | :--- | :--- | :--- | :--- |
+| `sdram_ctrl.sv` | **`sdram_ctrl`** | `input` | `1` | `clk` |
+|  |  | `input` | `1` | `rst_n` |
+|  |  | `input` | `1` | `req` |
+|  |  | `input` | `1` | `wec` |
+|  |  | `input` | `[24:0]` | `addr` |
+|  |  | `input` | `[15:0]` | `wdata_c` |
+|  |  | `output` | `[15:0]` | `rdata_c` |
+|  |  | `output` | `1` | `rdy` |
+|  |  | `output` | `1` | `rvalid` |
+|  |  | `output` | `1` | `cked` |
+|  |  | `output` | `1` | `cs_n` |
+|  |  | `output` | `1` | `ras_n` |
+|  |  | `output` | `1` | `cas_n` |
+|  |  | `output` | `1` | `we_n` |
+|  |  | `output` | `[1:0]` | `dqm` |
+|  |  | `output` | `[12:0]` | `a` |
+|  |  | `output` | `[1:0]` | `ba` |
+|  |  | `inout` | `[15:0]` | `dq` |
+
+</details>
 
 ### thermostat
 
